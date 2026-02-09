@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Money Food</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --text: #1f2a37;
+      --muted: #6b7280;
+      --primary: #ff6b35;
+      --primary-dark: #e85a26;
+      --accent: #22c55e;
+      --shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: linear-gradient(135deg, #ffffff 0%, #fff4ee 100%);
+      padding: 24px 16px 12px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: 0 auto;
+    }
+
+    .header-content {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: var(--text);
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--primary);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 700;
+      box-shadow: 0 12px 24px rgba(255, 107, 53, 0.35);
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 12px 16px 12px 42px;
+      border-radius: 14px;
+      border: 1px solid #e5e7eb;
+      background: #fff;
+      font-size: 0.95rem;
+      transition: border 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .search-box input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(255, 107, 53, 0.15);
+    }
+
+    .search-box span {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+    }
+
+    .filters {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 18px 0 6px;
+    }
+
+    .filter-btn {
+      border: 1px solid #e5e7eb;
+      background: #fff;
+      color: var(--text);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.05);
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      transform: translateY(-1px);
+      box-shadow: 0 12px 22px rgba(255, 107, 53, 0.3);
+    }
+
+    main {
+      flex: 1;
+      padding: 24px 0 40px;
+    }
+
+    .cards {
+      display: grid;
+      gap: 20px;
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 25px 50px rgba(15, 23, 42, 0.12);
+    }
+
+    .card img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .price {
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .buy-btn {
+      margin-top: auto;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      box-shadow: 0 12px 24px rgba(255, 107, 53, 0.3);
+    }
+
+    .buy-btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px) scale(1.01);
+    }
+
+    .buy-btn:active {
+      transform: translateY(0);
+      box-shadow: 0 6px 12px rgba(255, 107, 53, 0.3);
+    }
+
+    footer {
+      padding: 24px 16px 30px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (min-width: 768px) {
+      .header-content {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .search-box {
+        max-width: 320px;
+      }
+
+      .cards {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .card img {
+        height: 160px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="header-content">
+        <div class="brand">
+          <div class="brand-badge">MF</div>
+          Money Food
+        </div>
+        <div class="search-box">
+          <span>🔍</span>
+          <input type="text" id="searchInput" placeholder="Search your cravings..." />
+        </div>
+      </div>
+      <div class="filters" role="tablist" aria-label="Food categories">
+        <button class="filter-btn active" data-category="All">All</button>
+        <button class="filter-btn" data-category="Fast Food">Fast Food</button>
+        <button class="filter-btn" data-category="Drinks">Drinks</button>
+        <button class="filter-btn" data-category="Dessert">Dessert</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="cards" id="cards"></section>
+    </div>
+  </main>
+
+  <footer>© 2026 Money Food. All rights reserved.</footer>
+
+  <script>
+    const foods = [
+      {
+        name: "Spicy Chicken Burger",
+        price: 220,
+        category: "Fast Food",
+        image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        name: "Crispy Fries Combo",
+        price: 150,
+        category: "Fast Food",
+        image: "https://images.unsplash.com/photo-1525059337994-6f2a1311b4d4?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        name: "Classic Lemonade",
+        price: 90,
+        category: "Drinks",
+        image: "https://images.unsplash.com/photo-1468465236047-6aac20937e4a?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        name: "Iced Coffee Latte",
+        price: 180,
+        category: "Drinks",
+        image: "https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        name: "Chocolate Lava Cake",
+        price: 200,
+        category: "Dessert",
+        image: "https://images.unsplash.com/photo-1499028344343-cd173ffc68a9?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        name: "Strawberry Sundae",
+        price: 170,
+        category: "Dessert",
+        image: "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        name: "Grilled Chicken Wrap",
+        price: 210,
+        category: "Fast Food",
+        image: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        name: "Tropical Fruit Smoothie",
+        price: 160,
+        category: "Drinks",
+        image: "https://images.unsplash.com/photo-1505252585461-04db1eb84625?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        name: "Honey Pancake Stack",
+        price: 190,
+        category: "Dessert",
+        image: "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=800&q=80"
+      }
+    ];
+
+    const cardsContainer = document.getElementById("cards");
+    const searchInput = document.getElementById("searchInput");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+
+    let activeCategory = "All";
+
+    const renderCards = () => {
+      const query = searchInput.value.toLowerCase().trim();
+      const filteredFoods = foods.filter((food) => {
+        const matchesCategory = activeCategory === "All" || food.category === activeCategory;
+        const matchesSearch = food.name.toLowerCase().includes(query);
+        return matchesCategory && matchesSearch;
+      });
+
+      cardsContainer.innerHTML = filteredFoods
+        .map(
+          (food) => `
+            <article class="card">
+              <img src="${food.image}" alt="${food.name}" loading="lazy" />
+              <div class="card-content">
+                <div class="card-title">${food.name}</div>
+                <div class="card-meta">
+                  <span class="price">৳ ${food.price}</span>
+                  <span class="muted">${food.category}</span>
+                </div>
+                <button class="buy-btn" data-name="${food.name}">Buy Now</button>
+              </div>
+            </article>
+          `
+        )
+        .join("");
+    };
+
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        filterButtons.forEach((btn) => btn.classList.remove("active"));
+        button.classList.add("active");
+        activeCategory = button.dataset.category;
+        renderCards();
+      });
+    });
+
+    searchInput.addEventListener("input", renderCards);
+
+    cardsContainer.addEventListener("click", (event) => {
+      if (event.target.classList.contains("buy-btn")) {
+        const foodName = event.target.dataset.name;
+        alert(`Order placed for ${foodName}`);
+      }
+    });
+
+    renderCards();
+  </script>
+</body>
+</html>
